@@ -1,0 +1,50 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\begin{document}
+
+
+\def\theta{40} 
+
+\pgfmathsetmacro{\cx}{cos(\theta)}
+\pgfmathsetmacro{\sy}{sin(\theta)}
+\pgfmathsetmacro{\ty}{tan(\theta)}
+
+\begin{tikzpicture}[scale=3, >=stealth]
+  % axes
+  \draw[->] (-1.2,0) -- (1.4,0) node[right] {$x$};
+  \draw[->] (0,-1.2) -- (0,1.4) node[above] {$y$};
+
+  % unit circle
+  \draw (0,0) circle (1);
+
+  % point on circle
+  \coordinate (P) at (\cx,\sy);
+  \filldraw (P) circle (0.6pt) node[above right] {$P(\cos\theta,\sin\theta)$};
+
+  % projections and dashed lines
+  \coordinate (Q) at (\cx,0);
+  \coordinate (R) at (0,\sy);
+  \draw[dashed] (P) -- (Q) node[midway, below right] {};
+  \draw[dashed] (P) -- (R);
+
+  % triangle for cos and sin
+  \draw[thick] (0,0) -- (Q) -- (P) -- cycle;
+  \node[below right] at (Q) {$\cos\theta$};
+  \node[left] at (R) {$\sin\theta$};
+
+  % angle arc
+  \draw (0.25,0) arc (0:\theta:0.25) node[midway,right=2pt] {$\theta$};
+
+  % tangent at x=1: intersection of line from origin through P with vertical x=1
+  \coordinate (T) at (1,\ty);
+  \draw[dashed] (1,0) -- (1,\ty);
+  \draw[very thick] (1,0) -- (1,\ty) node[midway,right] {$\tan\theta$};
+
+  % ticks
+  \foreach \a in {-1,1} {
+    \draw (\a,0.02) -- (\a,-0.02) node[below] {\a};
+    \draw (0.02,\a) -- (-0.02,\a) node[left] {\a};
+  }
+\end{tikzpicture}
+
+\end{document}

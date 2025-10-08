@@ -1,0 +1,276 @@
+\documentclass[13pt]{beamer}
+\usetheme{Ilmenau}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz} % Added for unit circle
+\usepackage{xcolor} % Added for colors
+\usepackage{hyperref}
+
+
+\title{Trigonometric Functions, its domain and range, Trigonometric Identities, Trigonometric Inverses}
+\subtitle{Application in Computational Biology}
+\author{Aparna M P\\ Msc R Batch\\ DCB\\University of Kerala}
+
+
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}
+\section{Why Trigonometry}
+\frametitle{Why Trigonometry?}
+\begin{itemize}
+    \item Assists in geometric modelling of molecules
+    \item Navigation and spatial orientation in biological systems - animal movements and brain mapping
+    \item Computational models in neuroscience
+    \item {\color{red}Protein structure- Bond angle, torsion angles and dihedral angles are calculated (using inverse trigonometric functions)}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\section{Unit Circle}
+\frametitle{Unit Circle}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    
+    \draw (0,0) circle (2cm);
+    
+    
+    \draw[-stealth] (-2.5,0) -- (2.5,0) node[right] {$x$};
+    \draw[-stealth] (0,-2.5) -- (0,2.5) node[above] {$y$};
+    
+   
+    \draw[thick,red] (0,0) -- (1.414,1.414);
+    \filldraw[red] (1.414,1.414) circle (2pt) node[above right] {$(x,y)=(\cos\theta,\sin\theta)$};
+
+    
+    \draw (0.5,0) arc (0:45:0.5);
+    \node at (0.7,0.2) {$\theta$};
+    
+    
+    \node at (0.7,0.8) {$1$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\section{Domain and Range}
+\frametitle{Domain and Range}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Function} & \textbf{Domain} & \textbf{Range} \\
+\midrule
+$\sin x$ & $\mathbb{R}$ & $[-1, 1]$ \\
+$\cos x$ & $\mathbb{R}$ & $[-1, 1]$ \\
+$\tan x$ & $\mathbb{R} \setminus \left\{ \dfrac{(2n+1)\pi}{2} \mid n \in \mathbb{Z} \right\}$ & $\mathbb{R}$ \\
+$\cot x$ & $\mathbb{R} \setminus \{ n\pi \mid n \in \mathbb{Z} \}$ & $\mathbb{R}$ \\
+$\sec x$ & $\mathbb{R} \setminus \left\{ \dfrac{(2n+1)\pi}{2} \mid n \in \mathbb{Z} \right\}$ & $(-\infty, -1] \cup [1, \infty)$ \\
+$\csc x$ & $\mathbb{R} \setminus \{ n\pi \mid n \in \mathbb{Z} \}$ & $(-\infty, -1] \cup [1, \infty)$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+
+
+\begin{frame}{Interactive Trigonometric Graph}
+Click the link below to explore the live graph on Desmos:  
+
+\bigskip
+\href{https://www.desmos.com/calculator/xva7oynqya}{\textcolor{blue}{\underline{Open in Desmos}}}
+\end{frame}
+
+
+
+\begin{frame}
+\section{Basic Identities from Unit Circle}
+\frametitle{Basic Identity Derivation from Unit Circle}
+\begin{itemize}
+    \item Using the unit circle: $x^2 + y^2 = 1$ \\
+Since $x = \cos\theta$ and $y = \sin\theta$ \\
+We get: $\cos^2\theta + \sin^2\theta = 1$
+     \item Dividing by $\cos^{2}\theta$ results in $1+\tan^{2}\theta=1$\\
+     \item Dividing by $\sin^{2}\theta$ results in $\cot^{2}\theta + 1$
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\section{Trigonometric Identities}
+\frametitle{Trigonometric Identities}
+\begin{align*}
+    \sin \theta &= \frac{1}{\csc \theta}, & \csc \theta &= \frac{1}{\sin \theta} \\
+    \cos \theta &= \frac{1}{\sec \theta}, & \sec \theta &= \frac{1}{\cos \theta} \\
+    \tan \theta &= \frac{1}{\cot \theta}, & \cot \theta &= \frac{1}{\tan \theta}
+\end{align*}
+
+\begin{align*}
+    \sin^2 \theta + \cos^2 \theta &= 1 \\
+    1 + \tan^2 \theta &= \sec^2 \theta \\
+    1 + \cot^2 \theta &= \csc^2 \theta
+\end{align*}
+
+\begin{align*}
+    \tan \theta &= \frac{\sin \theta}{\cos \theta} \\
+    \cot \theta &= \frac{\cos \theta}{\sin \theta}
+\end{align*}
+\end{frame}
+
+\begin{frame}
+\frametitle{Trigonometric Identities}
+\begin{align*}
+    \sin(A \pm B) &= \sin A \cos B \pm \cos A \sin B \\
+    \cos(A \pm B) &= \cos A \cos B \mp \sin A \sin B \\
+    \tan(A \pm B) &= \frac{\tan A \pm \tan B}{1 \mp \tan A \tan B}
+\end{align*}
+
+\begin{align*}
+    \sin 2\theta &= 2 \sin \theta \cos \theta \\
+    \cos 2\theta &= \cos^2 \theta - \sin^2 \theta \\
+    &= 2 \cos^2 \theta - 1 \\
+    &= 1 - 2 \sin^2 \theta \\
+    \tan 2\theta &= \frac{2 \tan \theta}{1 - \tan^2 \theta}
+\end{align*}
+\end{frame}
+
+\begin{frame}
+\frametitle{Trigonometric Identities}
+\begin{align*}
+    \sin \frac{\theta}{2} &= \pm \sqrt{\frac{1 - \cos \theta}{2}} \\
+    \cos \frac{\theta}{2} &= \pm \sqrt{\frac{1 + \cos \theta}{2}} \\
+    \tan \frac{\theta}{2} &= \pm \sqrt{\frac{1 - \cos \theta}{1 + \cos \theta}} \\
+    &= \frac{\sin \theta}{1 + \cos \theta} \\
+    &= \frac{1 - \cos \theta}{\sin \theta}
+\end{align*}
+\end{frame}
+
+
+
+\begin{frame}
+\section{Trigonometric Inverses}
+\frametitle{Trigonometric Inverses}
+\begin{itemize}
+\item $\sin^{-1}x$ - returns the angle whose sine is x
+\item $\cos^{-1}x$ - returns the angle whose cosine is x
+\item $\tan^{-1}x$ - returns the angle whose tangent is x 
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Function} & \textbf{Domain} & \textbf{Range} \\
+\hline
+$\sin^{-1}x$ & $[-1,1]$ & $[-\pi/2,\pi/2]$ \\
+$\cos^{-1}x$ & $[-1,1]$ & $[0,\pi]$ \\
+$\tan^{-1}x$ & $(-\infty,\infty)$ & $(-\pi/2,\pi/2)$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\subsection{Inverse in Action}
+\frametitle{Inverse in Action}
+\textbf{\color{red}QUESTION}
+
+If there are 3 atoms $A(2,3,5), B(4,7,8), C(5,6,12)$ in a molecule.\\Calculate the bond angle at atom B formed by atoms A and C
+
+\textbf{\color{green}Solution}
+
+Step 1: $\overrightarrow{BA} = A-B$, $\overrightarrow{BC} = C-B$
+
+Step 2: $\overrightarrow{BA}\cdot\overrightarrow{BC}$ (dot product)
+
+Step 3: $|\overrightarrow{BA}|, |\overrightarrow{BC}|$ (magnitudes)
+
+Step 4: $\cos\theta = \dfrac{\overrightarrow{BA} \cdot \overrightarrow{BC}}{|\overrightarrow{BA}| \, |\overrightarrow{BC}|}$
+
+Step 5: $\theta = \cos^{-1}\dfrac{\overrightarrow{BA} \cdot \overrightarrow{BC}}{|\overrightarrow{BA}| \, |\overrightarrow{BC}|}$
+\end{frame}
+
+\begin{frame}
+\subsection{Atan2 function}
+\frametitle{$\tan^{-1}(y/x)$ and $atan2$ Function}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{$\tan^{-1}(\frac{y}{x})$} & \textbf{atan2$(y,x)$} \\
+\hline
+Single argument & Two arguments \\
+Returns angle in $(-90^\circ, 90^\circ)$ & Returns angle in $(-180^\circ, 180^\circ]$ \\
+Can only distinguish 2 quadrants & Can distinguish all four quadrants \\
+\hline
+\end{tabular}
+\end{center}
+
+{\color{red}Example: $\tan^{-1}(\frac{Y}{X})$ for $(1,1)$ and $(-1,-1)$ both result in $45^\circ$ even though the two points are in different quadrants}
+\end{frame}
+
+\begin{frame}
+\frametitle{atan2 Function}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Quadrant} & \textbf{Conditions} & \textbf{Adjustment} \\
+\hline
+Quadrant 1 & $x>0, y>0$ & None \\
+Quadrant 2 & $x<0, y>0$ & Add $+180^\circ$ \\
+Quadrant 3 & $x<0, y<0$ & Add $-180^\circ$ \\
+Quadrant 4 & $x>0, y<0$ & None \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\subsection{protein structure determination}
+\frametitle{Protein Structure Determination}
+\begin{center}
+
+\includegraphics[width=0.7\textwidth]{torsion.png} % 
+
+\captionof{figure}{Torsion angles in protein backbone}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\subsection{Ramachandran plot}
+\frametitle{Ramachandran Plot}
+A Ramachandran plot is a graphical representation used to visualize the allowed conformations of amino acid residues in a protein structure.
+
+It shows the $\phi$ and $\psi$ torsion angles of the peptide backbone for each residue. These angles determine how the protein chain folds in three-dimensional space.
+
+\begin{center}
+
+\includegraphics[width=0.4\linewidth]{ramachandran.png} % Placeholder
+\captionof{figure}{Ramachandran plot showing allowed regions}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\section{conclusion}
+\frametitle{Conclusion}
+\begin{itemize}
+\item Trigonometric functions are essential tools in computational biology
+\item They help in understanding molecular geometry and protein structure
+\item Inverse trigonometric functions are crucial for calculating angles in 3D space
+\item Applications include protein structure prediction, molecular dynamics, and structural bioinformatics
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\section{Reference}
+\frametitle{References}
+\begin{itemize}
+\item Branden, C., \& Tooze, J. (1999). Introduction to Protein Structure.
+\item Lesk, A. M. (2001). Introduction to Protein Architecture.
+\item Various online resources and textbooks on computational biology
+\end{itemize}
+\end{frame}
+
+\end{document}
